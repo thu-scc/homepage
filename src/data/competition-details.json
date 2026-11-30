@@ -58,17 +58,18 @@
   "asc26": {
     "name": "ASC 2026",
     "location": "Wuxi University, Wuxi",
-    "date": "2026-05-16 ~ 2026-05-20",
+    "date": "2026-05-20",
     "awards": [
       "Runner-up"
     ],
+    "highlights": "Tsinghua placed second overall at the ASC26 finals in Wuxi, behind Peking University. The finals had 25 teams chosen from more than 300 entrants, and every cluster had to stay under 5 kW. The team tuned applications for GPU and CPU platforms, from a single H100 to dual AMD W7900D GPUs and dual-socket EPYC CPU systems.",
     "problems": [
-      "HPL/HPCG benchmarks",
-      "UnifoLM-WMA-0 world model",
-      "AMSS-NCKU gravitational-wave simulation",
-      "QiboTN quantum circuit simulation",
-      "LeWorldModel world model",
-      "Super team challenge: ICON global climate simulation"
+      "High Performance LINPACK (HPL) and High Performance Conjugate Gradients (HPCG) benchmarks.",
+      "UnifoLM-WMA-0 world model inference. The team combined DDIM with DPM-Solver++ sampling, switching after 5 interaction iterations, and split work across GPUs along the video frame dimension. Optimizations include halo-pad GroupNorm with split-K, precomputed cross-attention key and value projections, Triton kernel fusion and CUDA Graph. On one local test case, runtime fell from 268 s at 25.74 dB PSNR to 129 s at 25.96 dB, then to 80 s at 26.33 dB on 4 GPUs. This was a 3.35x speedup over the baseline while meeting the 25 dB requirement.",
+      "AMSS-NCKU gravitational-wave simulation. On one H100, all patches stay resident on the GPU, with restriction, prolongation, RK4 substeps, Sommerfeld boundaries and regridding running on the device. Hopper TMA handles 3D transfers, and snapshots shrank from 57 fields to 21. A 62-core OpenMP analysis stage runs asynchronously, overlapping evolution and transfers. Three binary and triple black hole cases were validated locally, with total runtimes of 264.3 s, 913.4 s and 945.7 s and corresponding maximum orbit RMS errors of 0.0%, 0.475% and 0.00144%.",
+      "QiboTN quantum circuit simulation, CPU only. The team rewrote the quimb MPS and qmatchatea TTN simulation loops in C++, supporting FP64 and FP32. Optimizations include row-major LAPACKE, small-matrix kernels, memory pools, lazy SWAP and QR in place of SVD. TTN state-vector reconstruction fell from 557 s to 0.43 s. On a local dual EPYC 9754 node using 8 cores on one NUMA node, 50 main cases with baseline runtimes of at least 10 ms achieved a 10.91x geometric mean speedup, peaking at 46.36x. The challenge suite achieved 14.34x. Fidelity against Qibojit was at least 0.999994 on all 50 cases with dense reference states.",
+      "LeWorldModel closed-loop planning, the mystery application, on two required AMD W7900D GPUs. A 15-million-parameter JEPA model plans with CEM: 300 candidates are split 150 per GPU and only the top 30 local elite trajectories are gathered. The team added Triton attention and AdaLN kernels, HIP Graph, NUMA-isolated MIOpen caches, and overlap of rendering and FFmpeg video encoding with planning. On a local fixed set of 200 PushT cases including video output, runtime fell from 43.17 s to 13.04 s, a 3.31x speedup, with a 92.0% success rate.",
+      "Super team challenge: ICON global climate and ocean simulation, CPU only. The team tuned the GCC build for dual EPYC 9755 (Zen 5) processors with AVX-512, a 512-bit vector preference, loop exchange and the mimalloc allocator. The three workloads covered radiative convective equilibrium, global ocean and aquaplanet simulations. The archived optimization changes cover the build configuration; no runtime logs are available."
     ],
     "team": {
       "coaches": [
@@ -82,6 +83,10 @@
     },
     "news": [
       {
+        "title": "ASC26 Finals conclude in Wuxi with Peking University and Tsinghua taking top honors",
+        "url": "https://www.hpcwire.com/off-the-wire/asc26-finals-conclude-in-china-with-peking-university-and-tsinghua-leading-global-hpc-field/"
+      },
+      {
         "title": "ASC26 concludes with Peking University first and Tsinghua second",
         "url": "https://tech.gmw.cn/2026-05/21/content_38779557.htm"
       },
@@ -90,8 +95,10 @@
         "url": "https://news.sciencenet.cn/htmlnews/2026/5/565178.shtm"
       }
     ],
-    "photos": [],
-    "_notes": "No dedicated Tsinghua news story yet; the roster of competing members is unconfirmed.",
+    "photos": [
+      "/img/competition/asc26/01.jpg"
+    ],
+    "_notes": "The official roster of competing members is unconfirmed. Application timings and speedups are local measurements. The UnifoLM-WMA-0 result covers one test case; no total runtime for all six finals cases is archived.",
     "sortDate": "2026-05"
   },
   "isc25": {
