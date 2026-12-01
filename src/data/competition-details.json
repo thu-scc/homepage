@@ -58,17 +58,19 @@
   "asc26": {
     "name": "ASC 2026",
     "location": "Wuxi University, Wuxi",
-    "date": "2026-05-16 ~ 2026-05-20",
+    "date": "2026-05-20",
     "awards": [
       "Runner-up"
     ],
+    "highlights": "Tsinghua ranked third in HPL, first in HPCG and second in the LeWorldModel mystery application.",
     "problems": [
-      "HPL/HPCG benchmarks",
-      "UnifoLM-WMA-0 world model",
-      "AMSS-NCKU gravitational-wave simulation",
-      "QiboTN quantum circuit simulation",
-      "LeWorldModel world model",
-      "Super team challenge: ICON global climate simulation"
+      "High Performance LINPACK (HPL) reached 180.0 TFLOPS. The team's four-node competition cluster comprised three nodes with two NVIDIA H100 GPUs each and a fourth node with two AMD W7900D GPUs.",
+      "High Performance Conjugate Gradients (HPCG) reached 3211 GFLOPS.",
+      "UnifoLM-WMA-0 world model inference. The competition runs used two H100 GPUs. The team combined DDIM with DPM-Solver++ sampling, switching after 5 interaction iterations, and split work across GPUs along the video frame dimension. Optimizations include halo-pad GroupNorm with split-K, precomputed cross-attention key and value projections, Triton kernel fusion and CUDA Graph. Runtime fell from 637 s to 40 s, about a 15.9x speedup. The task required a PSNR of at least 25 dB.",
+      "AMSS-NCKU gravitational-wave simulation. On one H100, all patches stay resident on the GPU, with restriction, prolongation, RK4 substeps, Sommerfeld boundaries and regridding running on the device. Hopper TMA handles 3D transfers, and snapshots shrank from 57 fields to 21. A 62-core OpenMP analysis stage runs asynchronously, overlapping evolution and transfers.",
+      "QiboTN quantum circuit simulation, CPU only. The team rewrote the quimb MPS and qmatchatea TTN simulation loops in C++, supporting FP64 and FP32. Optimizations include row-major LAPACKE, small-matrix kernels, memory pools, lazy SWAP and QR in place of SVD. TTN state-vector reconstruction fell from 557 s to 0.43 s. The optimized simulator achieved a 10x speedup. Local validation against Qibojit gave a fidelity of at least 0.999994 on 50 cases with dense reference states.",
+      "LeWorldModel closed-loop planning, the mystery application, on two required AMD W7900D GPUs. A 15-million-parameter JEPA model plans with CEM: 300 candidates are split 150 per GPU and only the top 30 local elite trajectories are gathered. The team added Triton attention and AdaLN kernels, HIP Graph, NUMA-isolated MIOpen caches, and overlap of rendering and FFmpeg video encoding with planning. On the original PushT case, end-to-end runtime fell from 1914 s to 17 s (112x), with a success rate of at least 94%.",
+      "Super team challenge: ICON global climate and ocean simulation, CPU only. The team tuned the GCC build for dual EPYC 9755 (Zen 5) processors with AVX-512, a 512-bit vector preference, loop exchange and the mimalloc allocator. The three workloads covered radiative convective equilibrium, global ocean and aquaplanet simulations."
     ],
     "team": {
       "coaches": [
@@ -76,22 +78,26 @@
         "Yuyang Jin",
         "Jidong Zhai"
       ],
-      "players": [],
+      "players": [
+        "Haoxu Wang",
+        "Jiahao Huang",
+        "Yuqing Yang",
+        "Jiaxin Lyu",
+        "Chenyan Huang"
+      ],
       "support": [],
       "training": []
     },
     "news": [
       {
-        "title": "ASC26 concludes with Peking University first and Tsinghua second",
-        "url": "https://tech.gmw.cn/2026-05/21/content_38779557.htm"
-      },
-      {
-        "title": "ASC26 Student Supercomputer Challenge concludes",
-        "url": "https://news.sciencenet.cn/htmlnews/2026/5/565178.shtm"
+        "title": "Tsinghua finishes runner-up at ASC26",
+        "url": "https://mp.weixin.qq.com/s/6cZqdwlpRKfZ_XQMv2EDEg"
       }
     ],
-    "photos": [],
-    "_notes": "No dedicated Tsinghua news story yet; the roster of competing members is unconfirmed.",
+    "photos": [
+      "/img/competition/asc26/01.jpg",
+      "/img/competition/asc26/02.jpg"
+    ],
     "sortDate": "2026-05"
   },
   "isc25": {
